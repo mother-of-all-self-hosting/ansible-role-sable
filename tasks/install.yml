@@ -131,6 +131,9 @@
     mode: "0644"
   register: sable_systemd_service_result
 
+- name: Determine whether Sable container is stale
+  ansible.builtin.include_tasks: "{{ role_path }}/tasks/util/determine_container_staleness.yml"
+
 - name: Determine whether Sable needs a restart
   ansible.builtin.set_fact:
     sable_restart_necessary: >-
@@ -143,4 +146,5 @@
         or sable_network_creation_result_ansible_module.changed | default(false)
         or sable_network_creation_result_command.changed | default(false)
         or sable_systemd_service_result.changed | default(false)
+        or sable_container_stale | bool
       }}
