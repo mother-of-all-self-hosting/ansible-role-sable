@@ -43,7 +43,7 @@
     - name: Inspect Sable container image
       vars:
         # The same image that the systemd service creates the container from.
-        image: "{{ sable_container_image }}"
+        image: "{{ sable_container_image_self_build_name if sable_container_image_self_build else sable_container_image }}"
       ansible.builtin.command:
         cmd: "{{ devture_systemd_docker_base_host_command_docker }} image inspect --format={{ '{{' }}.Id{{ '}}' }} {{ image }}"
       register: sable_container_staleness_image_inspect_result
