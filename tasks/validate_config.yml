@@ -31,6 +31,16 @@
     - sable_gid
     - sable_default_hs_url
 
+- name: Fail if Sable configuration uses the removed Legacy call mode
+  ansible.builtin.fail:
+    msg: >-
+      Sable removed the `legacy` call mode. Set `{{ item }}.callMode` to `auto`,
+      `compatibility` or `matrix_2`, or remove the setting to use the default (`auto`).
+  when: "sable_configuration[item].callMode | default('') == 'legacy'"
+  loop:
+    - settingsDefaults
+    - settingsLocked
+
 - name: Fail if Sable architecture is not supported
   ansible.builtin.fail:
     msg: >-
